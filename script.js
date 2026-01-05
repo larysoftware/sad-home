@@ -806,6 +806,206 @@
     }
 })();
 
+// Contact Form Validation and Submission
+(function() {
+    'use strict';
+    
+    const contactForm = document.getElementById('contactForm');
+    if (!contactForm) return;
+    
+    const formStatus = document.getElementById('contactFormStatus');
+    const submitBtn = document.getElementById('submitBtn');
+    const errors = {};
+    
+    function validateField(name, value) {
+        const errorElement = document.getElementById(name + 'Error');
+        let error = '';
+        
+        switch(name) {
+            case 'name':
+                if (!value || value.trim().length < 2) {
+                    error = 'Imię i nazwisko musi mieć co najmniej 2 znaki';
+                }
+                break;
+                
+            case 'email':
+                if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    error = 'Podaj poprawny adres email';
+                }
+                break;
+                
+            case 'phone':
+                const phoneDigits = value.replace(/\s/g, '');
+                if (!value || value.trim().length === 0) {
+                    error = 'Numer telefonu jest wymagany';
+                } else if (!/^\d{9}$/.test(phoneDigits)) {
+                    error = 'Podaj poprawny numer telefonu (9 cyfr)';
+                }
+                break;
+                
+            case 'message':
+                if (!value || value.trim().length < 10) {
+                    error = 'Wiadomość musi mieć co najmniej 10 znaków';
+                }
+                break;
+                
+            case 'consent':
+                const consentCheckbox = contactForm.querySelector('[name="consent"]');
+                if (!consentCheckbox || !consentCheckbox.checked) {
+                    error = 'Musisz wyrazić zgodę na przetwarzanie danych osobowych';
+                }
+                break;
+        }
+        
+        if (errorElement) {
+            errorElement.textContent = error;
+            errorElement.style.display = error ? 'block' : 'none';
+        }
+        
+        if (error) {
+            errors[name] = error;
+        } else {
+            delete errors[name];
+        }
+        
+        // Add/remove error class to input
+        const input = contactForm.querySelector('[name="' + name + '"]');
+        if (input) {
+            if (error) {
+                input.classList.add('error');
+            } else {
+                input.classList.remove('error');
+            }
+        }
+        
+        return !error;
+    }
+    
+    function validateForm() {
+        const formData = new FormData(contactForm);
+        let isValid = true;
+        
+        ['name', 'email', 'phone', 'message', 'consent'].forEach(field => {
+            if (field === 'consent') {
+                if (!validateField(field, '')) {
+                    isValid = false;
+                }
+            } else {
+                const value = formData.get(field) || '';
+                if (!validateField(field, value)) {
+                    isValid = false;
+                }
+            }
+        });
+        
+        return isValid;
+    }
+    
+    function showStatus(type, message) {
+        if (!formStatus) return;
+        
+        formStatus.className = 'form-status ' + type;
+        formStatus.innerHTML = '<span>' + (type === 'success' ? '✓' : '✕') + '</span><p>' + message + '</p>';
+        formStatus.style.display = 'flex';
+        
+        // Scroll to status
+        formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    
+    function resetForm() {
+        contactForm.reset();
+        ['name', 'email', 'phone', 'message', 'consent'].forEach(field => {
+            const errorElement = document.getElementById(field + 'Error');
+            if (errorElement) {
+                errorElement.textContent = '';
+                errorElement.style.display = 'none';
+            }
+            const input = contactForm.querySelector('[name="' + field + '"]');
+            if (input) {
+                input.classList.remove('error');
+            }
+        });
+        if (formStatus) {
+            formStatus.style.display = 'none';
+        }
+    }
+    
+    // Real-time validation
+    contactForm.addEventListener('input', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            if (e.target.type === 'checkbox') {
+                validateField(e.target.name, '');
+            } else {
+                validateField(e.target.name, e.target.value);
+            }
+        }
+    });
+    
+    contactForm.addEventListener('change', function(e) {
+        if (e.target.type === 'checkbox' && e.target.name === 'consent') {
+            validateField(e.target.name, '');
+        }
+    });
+    
+    // Form submission
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!validateForm()) {
+            showStatus('error', 'Proszę poprawić błędy w formularzu.');
+            return;
+        }
+        
+        // Disable submit button
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Wysyłanie...';
+        }
+        
+        // Simulate form submission (without API)
+        setTimeout(function() {
+            // Show success message
+            showStatus('success', 'Wiadomość została wysłana pomyślnie.');
+            
+            // Reset form after 2 seconds
+            setTimeout(function() {
+                resetForm();
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Wyślij wiadomość';
+                }
+            }, 2000);
+        }, 1000);
+    });
+})();
+
+// News Category Filter
+(function() {
+    'use strict';
+    
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const newsCards = document.querySelectorAll('.news-card');
+    
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            // Update active button
+            categoryButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter news cards
+            newsCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+})();
+
 // Console message for developers
 console.log('%cMecenaso.pl', 'color: #336965; font-size: 20px; font-weight: bold;');
 console.log('%cProfesjonalne odzyskiwanie długów', 'color: #2b6992; font-size: 12px;');

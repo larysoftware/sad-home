@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aktualności - Mecenaso.pl. Bądź na bieżąco z najnowszymi informacjami prawnymi i aktualnościami z kancelarii.">
+    <meta name="keywords" content="aktualności, wiadomości prawne, informacje, kancelaria, prawo">
+    <meta name="author" content="Mecenaso.pl">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mecenaso.pl/news.html">
+    <meta property="og:title" content="Aktualności - Mecenaso.pl">
+    <meta property="og:description" content="Bądź na bieżąco z najnowszymi informacjami prawnymi i aktualnościami z kancelarii Mecenaso.pl">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mecenaso.pl/news.html">
+    <meta property="twitter:title" content="Aktualności - Mecenaso.pl">
+    <meta property="twitter:description" content="Bądź na bieżąco z najnowszymi informacjami prawnymi i aktualnościami z kancelarii Mecenaso.pl">
+    
+    <title>Aktualności - Mecenaso.pl | Najnowsze informacje prawne</title>
+    
+    <link rel="canonical" href="https://mecenaso.pl/news.html">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" aria-label="Mecenaso.pl - Strona główna">
+                    <img src="img/oflogo.webp" alt="Mecenaso.pl Logo" class="logo-icon">
+                </a>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="Menu nawigacyjne" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="nav" id="nav" aria-label="Główne menu nawigacyjne">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Strona główna</a></li>
+                    <li class="nav-item-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="servicesDropdown" aria-haspopup="true" aria-expanded="false">
+                            Usługi
+                            <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L1 4h10L6 9z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                            <li><a href="pozwy.html" class="dropdown-link">Pozew online</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="news.html" class="nav-link">Newsy</a></li>
+                    <li><a href="kontakt.html" class="nav-link">Kontakt</a></li>
+                    <li><a href="panel-klienta.html" class="nav-link">Panel Klienta</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- News Hero Section -->
+        <section class="news-hero-section">
+            <div class="news-hero-container">
+                <h1>Aktualności</h1>
+                <p>Bądź na bieżąco z najnowszymi informacjami prawnymi</p>
+            </div>
+        </section>
+
+        <!-- News Content Section -->
+        <section class="news-content-section">
+            <div class="news-container">
+                <!-- Category Filters -->
+                <div class="news-filters">
+                    <h3>Filtruj według kategorii:</h3>
+                    <div class="category-buttons">
+                        <button class="category-btn active" data-category="all">Wszystkie</button>
+                        <button class="category-btn" data-category="prawo">Prawo</button>
+                        <button class="category-btn" data-category="odzyskiwanie">Odzyskiwanie długów</button>
+                        <button class="category-btn" data-category="pozwy">Pozwy online</button>
+                        <button class="category-btn" data-category="aktualnosci">Aktualności</button>
+                    </div>
+                </div>
+
+                <!-- News Grid -->
+                <div class="news-grid">
+                    <article class="news-card" data-category="prawo">
+                        <a href="news-szczegoly.html" class="news-card-link">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="news-category">Prawo</span>
+                                    <span class="news-date">15 stycznia 2025</span>
+                                </div>
+                                <h3 class="news-title">Nowe przepisy dotyczące odzyskiwania długów w 2025 roku</h3>
+                                <p class="news-excerpt">
+                                    Wprowadzono zmiany w przepisach dotyczących postępowania egzekucyjnego. Nowe regulacje mają na celu przyspieszenie procesu odzyskiwania należności oraz zwiększenie ochrony dłużników. Dowiedz się, jak te zmiany wpływają na Twoje sprawy.
+                                </p>
+                                <span class="read-more-btn">Czytaj więcej</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="news-card" data-category="odzyskiwanie">
+                        <a href="news-szczegoly.html?id=2" class="news-card-link">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="news-category">Odzyskiwanie długów</span>
+                                    <span class="news-date">12 stycznia 2025</span>
+                                </div>
+                                <h3 class="news-title">Jak skutecznie odzyskać dług od firmy?</h3>
+                                <p class="news-excerpt">
+                                    Odzyskiwanie długów od przedsiębiorców wymaga znajomości specyfiki postępowania. W artykule przedstawiamy najskuteczniejsze metody dochodzenia należności od firm oraz najczęstsze błędy, których należy unikać.
+                                </p>
+                                <span class="read-more-btn">Czytaj więcej</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="news-card" data-category="pozwy">
+                        <a href="news-szczegoly.html?id=3" class="news-card-link">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="news-category">Pozwy online</span>
+                                    <span class="news-date">10 stycznia 2025</span>
+                                </div>
+                                <h3 class="news-title">Pozew online - szybka droga do odzyskania długu</h3>
+                                <p class="news-excerpt">
+                                    Dzięki naszej platformie możesz złożyć pozew online w ciągu kilku minut. Wszystkie dokumenty są przygotowywane przez doświadczonych prawników, a pozew trafia do sądu w ciągu 12 godzin od złożenia formularza.
+                                </p>
+                                <span class="read-more-btn">Czytaj więcej</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="news-card" data-category="aktualnosci">
+                        <a href="news-szczegoly.html?id=4" class="news-card-link">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="news-category">Aktualności</span>
+                                    <span class="news-date">8 stycznia 2025</span>
+                                </div>
+                                <h3 class="news-title">Nowa funkcjonalność w Panelu Klienta</h3>
+                                <p class="news-excerpt">
+                                    Wprowadziliśmy nową funkcjonalność w Panelu Klienta, która umożliwia jeszcze szybsze śledzenie postępów spraw. Teraz możesz otrzymywać powiadomienia push o ważnych wydarzeniach w Twoich sprawach.
+                                </p>
+                                <span class="read-more-btn">Czytaj więcej</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="news-card" data-category="prawo">
+                        <a href="news-szczegoly.html?id=5" class="news-card-link">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="news-category">Prawo</span>
+                                    <span class="news-date">5 stycznia 2025</span>
+                                </div>
+                                <h3 class="news-title">Zmiany w przepisach o przedawnieniu roszczeń</h3>
+                                <p class="news-excerpt">
+                                    Przedawnienie roszczeń to ważny aspekt prawa cywilnego. W artykule wyjaśniamy, jak obliczyć termin przedawnienia oraz jakie są konsekwencje jego upływu dla wierzyciela i dłużnika.
+                                </p>
+                                <span class="read-more-btn">Czytaj więcej</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="news-card" data-category="odzyskiwanie">
+                        <a href="news-szczegoly.html?id=6" class="news-card-link">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="news-category">Odzyskiwanie długów</span>
+                                    <span class="news-date">3 stycznia 2025</span>
+                                </div>
+                                <h3 class="news-title">Kiedy warto skorzystać z pomocy komornika?</h3>
+                                <p class="news-excerpt">
+                                    Komornik może być skutecznym narzędziem w odzyskiwaniu długów. Dowiedz się, w jakich sytuacjach warto skorzystać z jego pomocy oraz jakie są koszty i procedury postępowania komorniczego.
+                                </p>
+                                <span class="read-more-btn">Czytaj więcej</span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="pagination-btn" disabled>Poprzednia</button>
+                    <span class="pagination-info">Strona 1 z 3</span>
+                    <button class="pagination-btn">Następna</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="img/oflogo.webp" alt="Mecenaso.pl Logo" class="footer-logo-icon">
+                </div>
+                <p>Profesjonalne usługi prawne.</p>
+                <div class="footer-contact">
+                    <p>Email: <a href="mailto:kancelaria@mecenaso.pl">kancelaria@mecenaso.pl</a></p>
+                    <p>Tel: <a href="tel:+48509064380">+48 509 064 380</a></p>
+                    <p>ul. 11 Lutego 11/302</p>
+                    <p>81-366 Gdynia</p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>O Firmie</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#about">O nas</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="regulamin.html">Regulamin</a></li>
+                    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+                </ul>
+                <h4 style="margin-top: var(--spacing-md);">Kariera</h4>
+                <ul class="footer-links">
+                    <li><a href="kariera.html">Oferty pracy</a></li>
+                    <li><a href="kontakt.html">Dołącz do nas</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Usługi</h4>
+                <ul class="footer-links">
+                    <li><a href="pozwy.html">Pozew online</a></li>
+                    <li><a href="cennik.html">Cennik</a></li>
+                    <li><a href="panel-klienta.html">Panel Klienta</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Baza wiedzy</h4>
+                <ul class="footer-links">
+                    <li><a href="pozwy.html#faq-1">Jak działa składanie pozwu online?</a></li>
+                    <li><a href="pozwy.html#faq-2">Ile kosztuje złożenie pozwu online?</a></li>
+                    <li><a href="pozwy.html#faq-3">Jak długo trwa proces odzyskiwania długu?</a></li>
+                    <li><a href="pozwy.html#faq-4">Czy muszę mieć wszystkie dokumenty przed złożeniem pozwu?</a></li>
+                    <li><a href="pozwy.html#faq-5">Co się dzieje po złożeniu pozwu?</a></li>
+                    <li><a href="pozwy.html#faq-6">Czy mogę śledzić postęp mojej sprawy online?</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mecenaso.pl. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
